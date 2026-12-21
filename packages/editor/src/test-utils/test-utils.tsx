@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { type RuleContext, type RuleConfig } from '@axonivy/rule-editor-protocol';
+import { type RuleConfig, type RuleContext } from '@axonivy/rule-editor-protocol';
+import { useHistoryData } from '@axonivy/ui-components';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, type RenderHookOptions } from '@testing-library/react';
 import i18n from 'i18next';
 import { type ReactNode } from 'react';
-import { useHistoryData } from '@axonivy/ui-components';
 import { initReactI18next } from 'react-i18next';
 import { AppProvider } from '../context/AppContext';
 import { ClientContextProvider, type ClientContext } from '../context/ClientContext';
@@ -37,13 +37,14 @@ const initTranslation = () => {
   });
 };
 
+const queryClient = new QueryClient();
+
 const ContextHelper = ({ appContext, children }: ContextHelperProps & { children: ReactNode }) => {
   const data = appContext?.data ?? ({} as RuleConfig);
   const client: ClientContext = {
     // @ts-ignore
     client: {}
   };
-  const queryClient = new QueryClient();
   initTranslation();
   return (
     <ClientContextProvider client={client.client}>
